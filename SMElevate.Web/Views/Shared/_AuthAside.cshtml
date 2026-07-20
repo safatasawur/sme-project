@@ -1,0 +1,35 @@
+@model (string Headline, string Subtext)
+<div class="auth-shell-aside">
+    <a href="~/login" class="text-decoration-none">@await Html.PartialAsync("_BrandMark", "lg")</a>
+    <div class="auth-shell-copy">
+        <div class="auth-shell-illustration">
+            <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a bank building and a minaret tower">
+                <ellipse cx="160" cy="235" rx="140" ry="12" fill="rgba(255,255,255,.08)" />
+                <g fill="#ffffff" fill-opacity=".9">
+                    <polygon points="70,110 190,110 130,75" />
+                    <rect x="62" y="110" width="136" height="100" fill-opacity=".82" />
+                    <rect x="76" y="126" width="12" height="54" fill="#0b1f3a" fill-opacity=".55" />
+                    <rect x="100" y="126" width="12" height="54" fill="#0b1f3a" fill-opacity=".55" />
+                    <rect x="124" y="126" width="12" height="54" fill="#0b1f3a" fill-opacity=".55" />
+                    <rect x="148" y="126" width="12" height="54" fill="#0b1f3a" fill-opacity=".55" />
+                    <rect x="172" y="126" width="12" height="54" fill="#0b1f3a" fill-opacity=".55" />
+                    <rect x="56" y="205" width="148" height="10" />
+                </g>
+                <g fill="#ffffff" fill-opacity=".65">
+                    <rect x="235" y="90" width="16" height="120" />
+                    <rect x="230" y="80" width="26" height="10" />
+                    <polygon points="230,80 256,80 243,58" />
+                    <circle cx="243" cy="52" r="4.5" />
+                </g>
+                <g>
+                    <rect x="20" y="175" width="16" height="35" rx="2" fill="#fbbf24" />
+                    <rect x="42" y="155" width="16" height="55" rx="2" fill="#fbbf24" fill-opacity=".85" />
+                    <path d="M20 165 L42 145 L62 122" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1.5 8" />
+                </g>
+            </svg>
+        </div>
+        <h2>@Model.Headline</h2>
+        <p>@Model.Subtext</p>
+    </div>
+    <div class="small text-white-50">&copy; @DateTime.Now.Year SMElevate. All rights reserved.</div>
+</div>

@@ -1,0 +1,443 @@
+%% SMElevate V2 - Entity Relationship Diagram (regenerated from the actual EF Core model,
+%% SMElevate.Web/Models/Common/*.cs + SMElevate.Web/Data/ApplicationDbContext.cs OnModelCreating)
+%% Supersedes the earlier "ER Diagram" which predates the v2.2 lifecycle modules
+%% (Business Profiles, Bank Assessment, Additional Info Requests, Bank Decision,
+%% Conditional Offers, Post-Approval Checklists, Disbursement, Application Monitoring).
+erDiagram
+    Roles ||--o{ ApplicationUsers : "has users"
+    Banks ||--o{ ApplicationUsers : "primary bank of"
+    ApplicationUsers ||--o| EndUserProfiles : "has profile"
+    ApplicationUsers ||--o{ UserExternalLogins : "has OAuth links"
+    ApplicationUsers ||--o{ BankMembers : "staffs"
+    Banks ||--o{ BankMembers : "has members"
+    ApplicationUsers ||--o{ BusinessProfiles : "owns"
+    Banks ||--o{ BusinessProfiles : "banks with"
+    BusinessProfiles ||--o{ BusinessShareholders : "has shareholders"
+    BusinessProfiles ||--o{ LoanRequests : "source of"
+
+    ApplicationUsers ||--o{ LoanRequests : "submits"
+    Banks ||--o{ LoanRequests : "assigned to"
+    Banks ||--o{ LoanRequests : "identified as"
+    MasterLookupValues ||--o{ LoanRequests : "current status"
+    Schemes ||--o{ LoanRequests : "under scheme"
+    SchemeForms ||--o{ LoanRequests : "form used"
+
+    LoanRequests ||--o{ LoanRequestShareholders : "has shareholders"
+    LoanRequests ||--o{ LoanRequestStatusHistories : "has history"
+    MasterLookupValues ||--o{ LoanRequestStatusHistories : "old status"
+    MasterLookupValues ||--o{ LoanRequestStatusHistories : "new status"
+    ApplicationUsers ||--o{ LoanRequestStatusHistories : "changed by"
+    LoanRequests ||--o{ LoanRequestAttachments : "has attachments"
+    ApplicationUsers ||--o{ LoanRequestAttachments : "uploaded by"
+    LoanRequests ||--o{ LoanRequestFieldValues : "has field values"
+
+    Schemes ||--o| SchemeForms : "has form (1:1)"
+    ApplicationUsers ||--o{ Schemes : "created by"
+    SchemeForms ||--o{ SchemeFormFields : "has fields (legacy)"
+    MasterLookups ||--o{ SchemeFormFields : "sourced from"
+    Schemes ||--o{ SchemeFormFieldConfigurations : "configures fields"
+    MasterLookups ||--o{ MasterLookupValues : "has values"
+
+    ApplicationUsers ||--o{ AppNotifications : "receives"
+    ApplicationUsers ||--o{ AuditLogs : "generates"
+
+    LoanRequests ||--o{ BankAssessments : "assessed via"
+    ApplicationUsers ||--o{ BankAssessments : "updated by"
+
+    LoanRequests ||--o{ AdditionalInfoRequests : "requests info"
+    ApplicationUsers ||--o{ AdditionalInfoRequests : "created by"
+    ApplicationUsers ||--o{ AdditionalInfoRequests : "responded by"
+    AdditionalInfoRequests ||--o{ ApplicationDocuments : "response documents"
+
+    LoanRequests ||--o| BankDecisions : "decided (1:1)"
+    DeclineReasonCodes ||--o{ BankDecisions : "decline reason"
+    ApplicationUsers ||--o{ BankDecisions : "made by"
+
+    LoanRequests ||--o{ ConditionalOffers : "offered"
+    ApplicationUsers ||--o{ ConditionalOffers : "created by"
+    ConditionalOffers ||--o| ConditionalOfferResponses : "response (1:1)"
+    ApplicationUsers ||--o{ ConditionalOfferResponses : "responded by"
+
+    LoanRequests ||--o{ PostApprovalChecklists : "post-approval"
+    ApplicationUsers ||--o{ PostApprovalChecklists : "created by"
+    PostApprovalChecklists ||--o{ PostApprovalChecklistItems : "has items"
+    ApplicationUsers ||--o{ PostApprovalChecklistItems : "submitted by"
+    ApplicationUsers ||--o{ PostApprovalChecklistItems : "verified by"
+    PostApprovalChecklistItems ||--o{ ApplicationDocuments : "evidence for"
+
+    LoanRequests ||--o{ ApplicationDocuments : "has documents"
+    ApplicationUsers ||--o{ ApplicationDocuments : "uploaded by"
+
+    LoanRequests ||--o| Disbursements : "disbursed as (1:1)"
+    ApplicationUsers ||--o{ Disbursements : "updated by"
+
+    LoanRequests ||--o| ApplicationMonitorings : "monitored as (1:1)"
+    ApplicationUsers ||--o{ ApplicationMonitorings : "updated by"
+
+    Roles {
+        int Id PK
+        string RoleName
+        bool IsActive
+    }
+
+    ApplicationUsers {
+        int Id PK
+        string FullName
+        string EmailAddress
+        string MobileNo
+        string UserType "Admin | Bank | SME"
+        bool IsActive
+        bool IsEmailVerified
+        bool IsMobileVerified
+        int RoleId FK
+        int BankId FK
+        datetime CreatedAt
+    }
+
+    UserExternalLogins {
+        int Id PK
+        int UserId FK
+        string Provider "Google | Microsoft | Apple"
+        string ProviderUserId
+        string ProviderEmail
+    }
+
+    Banks {
+        int Id PK
+        string BankName
+        string IBANPrefix
+        string BankCode
+        string BankEmailAddress
+        bool IsActive
+    }
+
+    BankMembers {
+        int Id PK
+        int BankId FK
+        int UserId FK
+        bool IsActive
+        datetime AssignedAt
+    }
+
+    EndUserProfiles {
+        int Id PK
+        int UserId FK
+        string FirstName
+        string LastName
+        string CNIC
+        string MobileNo
+        string GenderOfProprietor
+        bool IsVerified
+    }
+
+    BusinessProfiles {
+        int Id PK
+        int UserId FK
+        int BusinessBankId FK
+        string NameOfBusiness
+        string OwnerCNIC
+        string NTNNo
+        decimal AnnualSales
+        int YearOfEstablishment
+        string BusinessStatus
+        string BusinessNature
+        string BusinessVerificationStatus
+        bool IsActive
+    }
+
+    BusinessShareholders {
+        int Id PK
+        int BusinessProfileId FK
+        string Name
+        string CNIC
+        decimal ShareholdingPercentage
+    }
+
+    LoanRequests {
+        int Id PK
+        string RequestNo UK
+        string CaseId UK
+        int UserId FK
+        int BusinessProfileId FK
+        int AssignedBankId FK
+        int IdentifiedBankId FK
+        int StatusId FK
+        int SchemeId FK
+        int SchemeFormId FK
+        string NameOfBusiness
+        string TypeOfFacility
+        decimal Amount
+        int Tenor
+        string IBANOrRaastValue
+        bool ConsentGiven
+        bool IsDraft
+        datetime SubmittedAt
+    }
+
+    LoanRequestShareholders {
+        int Id PK
+        int LoanRequestId FK
+        string Name
+        string CNIC
+        decimal ShareholdingPercentage
+    }
+
+    LoanRequestStatusHistories {
+        int Id PK
+        int LoanRequestId FK
+        int OldStatusId FK
+        int NewStatusId FK
+        int ChangedByUserId FK
+        string ActorType
+        string Remarks
+        string ReasonCode
+        datetime CreatedAt
+    }
+
+    LoanRequestAttachments {
+        int Id PK
+        int LoanRequestId FK
+        int UploadedByUserId FK
+        string FileName
+        string AttachmentType
+        datetime UploadedAt
+    }
+
+    LoanRequestFieldValues {
+        int Id PK
+        int LoanRequestId FK
+        int SchemeFormFieldId "soft ref, no FK constraint"
+        string FieldName
+        string FieldValue
+    }
+
+    Schemes {
+        int Id PK
+        int FormId FK
+        int CreatedByUserId FK
+        string SchemeName
+        string SchemeCode
+        string Status "Draft | Active | Closed"
+        bool IsPublished
+        datetime StartDate
+        datetime EndDate
+    }
+
+    SchemeForms {
+        int Id PK
+        int SchemeId "1:1 principal, see Schemes.FormId"
+        string FormName
+        string FormJson
+        int VersionNumber
+        string FormStatus
+        bool IsPublished
+    }
+
+    SchemeFormFields {
+        int Id PK
+        int SchemeFormId FK
+        int LookupId FK
+        string SectionName
+        string FieldLabel
+        string FieldType
+        bool IsRequired
+        int DisplayOrder
+    }
+
+    SchemeFormFieldConfigurations {
+        int Id PK
+        int SchemeId FK
+        string SectionName
+        string FieldName
+        string FieldType
+        string LookupKey
+        bool IsAvailable
+        bool IsRequired
+        bool HasConditionalVisibility
+    }
+
+    MasterLookups {
+        int Id PK
+        string LookupName
+        string LookupCode UK
+        bool IsActive
+    }
+
+    MasterLookupValues {
+        int Id PK
+        int MasterLookupId FK
+        string ValueText
+        string ValueCode
+        int DisplayOrder
+        bool IsActive
+    }
+
+    AppNotifications {
+        int Id PK
+        int UserId FK
+        string Title
+        string Message
+        string NotificationType
+        bool IsRead
+        datetime CreatedAt
+    }
+
+    EmailTemplates {
+        int Id PK
+        string TemplateCode UK
+        string TemplateName
+        string Subject
+        string RecipientType
+        bool IsActive
+    }
+
+    EmailLogs {
+        int Id PK
+        string ToEmail
+        string TemplateCode
+        string Status "Sent | Failed | Pending"
+        datetime SentAt
+    }
+
+    SystemSettings {
+        int Id PK
+        string SettingKey UK
+        string SettingValue
+        string SettingCategory
+        bool IsEncrypted
+    }
+
+    AuditLogs {
+        int Id PK
+        int UserId FK
+        string Action
+        string EntityName
+        int EntityId
+        string OldValue
+        string NewValue
+        datetime CreatedAt
+    }
+
+    WorkflowStatuses {
+        int Id PK
+        string StatusCode UK
+        string StatusName
+        bool IsInitial
+        bool IsFinal
+        int DisplayOrder
+    }
+
+    WorkflowTransitions {
+        int Id PK
+        string FromStatusCode "logical ref, no FK"
+        string ToStatusCode "logical ref, no FK"
+        string AllowedActorTypes
+        bool RequiresRemarks
+        bool RequiresReasonCode
+    }
+
+    DeclineReasonCodes {
+        int Id PK
+        string Code UK
+        string Description
+        string Category
+    }
+
+    BankAssessments {
+        int Id PK
+        int LoanRequestId FK
+        int UpdatedByUserId FK
+        string AssessmentType "CDD | KYC | AML | Sanctions | PEP"
+        string Status
+        string RiskCategory
+        datetime AssessmentDate
+    }
+
+    AdditionalInfoRequests {
+        int Id PK
+        int LoanRequestId FK
+        int CreatedByUserId FK
+        int RespondedByUserId FK
+        string Title
+        string Status
+        datetime DueDate
+        datetime ResponseDate
+    }
+
+    BankDecisions {
+        int Id PK
+        int LoanRequestId FK
+        int DeclineReasonCodeId FK
+        int MadeByUserId FK
+        string DecisionType "Approve | Decline | Conditional"
+        decimal ApprovedAmount
+        int ApprovedTenorMonths
+        datetime DecisionDate
+    }
+
+    ConditionalOffers {
+        int Id PK
+        int LoanRequestId FK
+        int CreatedByUserId FK
+        string OfferNumber UK
+        decimal ApprovedAmount
+        int TenorMonths
+        string Status "Issued | Accepted | Rejected | Expired"
+        datetime ExpiryDate
+    }
+
+    ConditionalOfferResponses {
+        int Id PK
+        int ConditionalOfferId FK
+        int RespondedByUserId FK
+        string ResponseType "Accept | Reject"
+        datetime ResponseDate
+    }
+
+    PostApprovalChecklists {
+        int Id PK
+        int LoanRequestId FK
+        int CreatedByUserId FK
+        string Title
+        string Description
+    }
+
+    PostApprovalChecklistItems {
+        int Id PK
+        int ChecklistId FK
+        int SubmittedByUserId FK
+        int VerifiedByUserId FK
+        string ItemName
+        bool DocumentRequired
+        string VerificationStatus
+    }
+
+    ApplicationDocuments {
+        int Id PK
+        int LoanRequestId FK
+        int UploadedByUserId FK
+        int AdditionalInfoRequestId FK
+        int ChecklistItemId FK
+        string DocumentType
+        string FileName
+        long FileSize
+    }
+
+    Disbursements {
+        int Id PK
+        int LoanRequestId FK
+        int UpdatedByUserId FK
+        string DisbursementStatus
+        decimal ApprovedAmount
+        decimal DisbursedAmount
+        datetime ValueDate
+        string BankReferenceNumber
+    }
+
+    ApplicationMonitorings {
+        int Id PK
+        int LoanRequestId FK
+        int UpdatedByUserId FK
+        string MonitoringStatus
+        datetime NextReviewDate
+    }
