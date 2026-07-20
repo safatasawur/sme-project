@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(grep -Hm1 ^description: 'c:/SBP SME/SMElevate-V2-For internees/SMElevate-V2/.claude/skills/*/SKILL.md')",
+      "Bash(ASPNETCORE_ENVIRONMENT=Development nohup dotnet run --no-build --urls \"http://localhost:5157\")",
+      "Bash(echo \"started pid $!\")",
+      "Bash(timeout 40 bash -c 'until curl -sf -o /dev/null http://localhost:5157/login; do sleep 1; done')",
+      "Bash(curl -s http://localhost:5157/login -o /tmp/landing.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /tmp/euLogin.html -w \"%{http_code}\\\\n\" http://localhost:5157/EndUser/EndUserAccount/Login)",
+      "Bash(curl -s -o /tmp/adminLogin.html -w \"%{http_code}\\\\n\" http://localhost:5157/Admin/AdminAuth/Login)",
+      "Bash(grep -i -E \"error|exception|fail\" /tmp/smelevate-run.log | grep -vi \"warn\" | head -40; echo \"--- tail ---\"; tail -20 /tmp/smelevate-run.log)",
+      "Bash(taskkill //F //IM SMElevate.Web.exe)",
+      "Bash(taskkill //F //IM dotnet.exe /FI \"WINDOWTITLE eq *\")",
+      "Bash(netstat -ano)",
+      "Bash(awk '{print $5}')",
+      "Bash('/c/Program Files/Python313/python.exe' -c ' *)",
+      "Read(//c/Users/HP/AppData/Local/Temp/claude/c--SBP-SME-SMElevate-V2-For-internees-SMElevate-V2/dc85e51d-0821-4713-83fa-a30602fdab69/scratchpad/**)",
+      "Bash(npx --version)",
+      "Bash(npm ls *)",
+      "Bash(where mmdc.cmd)",
+      "Bash(npx -y @mermaid-js/mermaid-cli -i \"New ER Diagram.mmd\" -o \"New ER Diagram.png\" -w 3600 -H 3600 -b white --scale 1)",
+      "Bash(npx -y @mermaid-js/mermaid-cli -i \"New Architecture Diagram.mmd\" -o \"New Architecture Diagram.png\" -w 2600 -H 2400 -b white --scale 1)",
+      "Bash(curl -sv -b cookies.txt -c cookies.txt -X POST http://localhost:5157/EndUser/BusinessProfiles/Create --data-urlencode __RequestVerificationToken=test --data-urlencode NameOfBusiness=Test -o /dev/null)",
+      "Bash(tasklist //FI \"IMAGENAME eq SMElevate.Web.exe\")",
+      "Bash(taskkill //PID 23828 //F)",
+      "Bash(taskkill //PID 5152 //F)"
+    ]
+  }
+}
