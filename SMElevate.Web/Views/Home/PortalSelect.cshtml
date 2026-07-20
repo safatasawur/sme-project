@@ -1,0 +1,349 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "SMElevate - Digital Financing Portal for SMEs";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>@ViewData["Title"]</title>
+  <link href="~/dist/css/tabler.css" rel="stylesheet" />
+  <link href="~/dist/css/tabler-themes.css" rel="stylesheet" />
+  @await Html.PartialAsync("_ThemeSystem")
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="landing-navbar navbar navbar-expand-md py-2">
+    <div class="container-xl d-flex align-items-center">
+      <a href="#top" class="navbar-brand me-auto">@await Html.PartialAsync("_BrandMark", (string?)null)</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landing-nav" aria-controls="landing-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse flex-grow-0" id="landing-nav">
+        <ul class="navbar-nav align-items-md-center gap-md-1 py-3 py-md-0">
+          <li class="nav-item"><a class="landing-nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="landing-nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="landing-nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-md-2">
+            <a class="btn btn-outline-primary" asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Login">Sign Up / Login</a>
+          </li>
+          <li class="nav-item ms-md-2">
+            <a class="btn btn-primary" asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Register">Apply Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="landing-hero">
+    <div class="container-xl">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="landing-hero-eyebrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>
+            A State Bank of Pakistan SME Financing Initiative
+          </span>
+          <h1>Fuel Your Business Growth with Fast, Transparent SME Financing</h1>
+          <p class="lead">
+            SMElevate connects small and medium enterprises with a network of partner banks
+            offering structured financing schemes &mdash; from application to disbursement,
+            entirely online, with State Bank of Pakistan overseeing the process between
+            every applicant and every participating bank.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-light btn-lg" asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Register">
+              Apply Now
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-1"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="#about">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="landing-hero-illustration">
+            <svg viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a bank building, a minaret tower and a rising growth chart">
+              <ellipse cx="240" cy="345" rx="210" ry="18" fill="rgba(255,255,255,.08)" />
+
+              <!-- Bank building -->
+              <g fill="#ffffff" fill-opacity=".92">
+                <polygon points="130,150 270,150 200,105" />
+                <rect x="120" y="150" width="160" height="150" fill-opacity=".85" />
+                <rect x="136" y="170" width="14" height="80" fill="#0b1f3a" fill-opacity=".55" />
+                <rect x="163" y="170" width="14" height="80" fill="#0b1f3a" fill-opacity=".55" />
+                <rect x="190" y="170" width="14" height="80" fill="#0b1f3a" fill-opacity=".55" />
+                <rect x="217" y="170" width="14" height="80" fill="#0b1f3a" fill-opacity=".55" />
+                <rect x="244" y="170" width="14" height="80" fill="#0b1f3a" fill-opacity=".55" />
+                <rect x="110" y="300" width="180" height="14" />
+              </g>
+
+              <!-- Minaret / tower -->
+              <g fill="#ffffff" fill-opacity=".7">
+                <rect x="335" y="120" width="22" height="180" />
+                <rect x="329" y="108" width="34" height="14" />
+                <polygon points="329,108 363,108 346,80" />
+                <circle cx="346" cy="72" r="6" />
+                <rect x="325" y="200" width="42" height="8" />
+                <rect x="325" y="240" width="42" height="8" />
+              </g>
+
+              <!-- Growth chart -->
+              <g>
+                <rect x="60" y="255" width="24" height="45" rx="3" fill="#fbbf24" />
+                <rect x="92" y="225" width="24" height="75" rx="3" fill="#fbbf24" fill-opacity=".85" />
+                <rect x="124" y="190" width="24" height="110" rx="3" fill="#fbbf24" fill-opacity=".7" />
+                <path d="M60 240 L92 205 L124 175 L165 130" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 10" />
+                <path d="M148 140 L165 130 L172 150" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURE STRIP -->
+  <section class="landing-section">
+    <div class="container-xl">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="landing-feature-card border reveal-on-scroll" style="transition-delay:.05s">
+            <div class="landing-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0" /><path d="M9 8l1 0" /><path d="M9 12l1 0" /><path d="M9 16l1 0" /><path d="M14 8l1 0" /><path d="M14 12l1 0" /><path d="M14 16l1 0" /><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></svg>
+            </div>
+            <h4>Multiple Financing Schemes</h4>
+            <p class="text-secondary mb-0">Choose from a range of SME-focused schemes tailored to your industry and business size.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="landing-feature-card border reveal-on-scroll" style="transition-delay:.15s">
+            <div class="landing-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg>
+            </div>
+            <h4>Partner Bank Network</h4>
+            <p class="text-secondary mb-0">Your application is routed to a wide network of partner banks for the best fit.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="landing-feature-card border reveal-on-scroll" style="transition-delay:.25s">
+            <div class="landing-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5 -3.5 7.5 -8 9c-4.5 -1.5 -8 -4 -8 -9v-5l8 -4" /><path d="M9 12l2 2l4 -4" /></svg>
+            </div>
+            <h4>Fast Digital Approval</h4>
+            <p class="text-secondary mb-0">Track every stage of your loan request online, from submission to disbursement.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="landing-feature-card border reveal-on-scroll" style="transition-delay:.35s">
+            <div class="landing-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" /><circle cx="12" cy="16" r="1" /><path d="M8 11v-4a4 4 0 0 1 8 0v4" /></svg>
+            </div>
+            <h4>Secure &amp; Transparent</h4>
+            <p class="text-secondary mb-0">Bank-grade data protection with full visibility into your application status.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="landing-section landing-section-alt">
+    <div class="container-xl">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-on-scroll">
+          <div class="landing-section-eyebrow">About Us</div>
+          <h2 class="landing-section-title mt-2 mb-3">A Digital Bridge Between SMEs and Financing</h2>
+          <p class="text-secondary">
+            SMElevate is a digital portal established as part of the State Bank of Pakistan's
+            SME financing framework, built to give small and large businesses alike simple,
+            accessible access to credit. The portal connects applicants with a network of
+            participating banks offering structured financing schemes &mdash; replacing
+            paper-heavy processes with a guided, transparent, end-to-end online journey from
+            application and business verification through to bank assessment and disbursement.
+          </p>
+          <p class="text-secondary">
+            Throughout that journey, the State Bank of Pakistan sits between every applicant
+            and every participating bank &mdash; monitoring each financing scheme, each
+            application, and each decision to keep the process fair, consistent, and accountable.
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6 d-flex gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>
+              <span>Regulated by the State Bank of Pakistan</span>
+            </div>
+            <div class="col-sm-6 d-flex gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>
+              <span>Open to small and large businesses</span>
+            </div>
+            <div class="col-sm-6 d-flex gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>
+              <span>One portal, many partner banks</span>
+            </div>
+            <div class="col-sm-6 d-flex gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>
+              <span>Real-time application tracking</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-on-scroll" style="transition-delay:.15s">
+          <div class="landing-cta">
+            <h2>Ready to grow your business?</h2>
+            <p class="mb-4">Start your financing application in minutes &mdash; no paperwork required upfront.</p>
+            <a class="btn btn-light btn-lg" asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Register">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="landing-section">
+    <div class="container-xl">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-5 reveal-on-scroll">
+          <div class="landing-section-eyebrow">FAQ</div>
+          <h2 class="landing-section-title mt-2">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 reveal-on-scroll">
+          <div class="accordion" id="landing-faq">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1">
+                  Who can apply for financing through SMElevate?
+                </button>
+              </h3>
+              <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#landing-faq">
+                <div class="accordion-body text-secondary">
+                  Any registered small or large business enterprise can create a profile and apply
+                  for one of the available financing schemes offered by our partner banks.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2">
+                  What role does the State Bank of Pakistan play?
+                </button>
+              </h3>
+              <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#landing-faq">
+                <div class="accordion-body text-secondary">
+                  The State Bank of Pakistan defines the financing schemes and eligibility rules,
+                  and monitors the process between applicants and participating banks at every
+                  stage &mdash; from submission to bank decision to disbursement.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3">
+                  How long does the approval process take?
+                </button>
+              </h3>
+              <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#landing-faq">
+                <div class="accordion-body text-secondary">
+                  Timelines vary by scheme and partner bank, but the digital process is designed to be
+                  significantly faster than traditional paper-based applications, and you can track
+                  every stage from your dashboard.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4">
+                  Is my business and financial data secure?
+                </button>
+              </h3>
+              <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#landing-faq">
+                <div class="accordion-body text-secondary">
+                  Yes. SMElevate uses secure, access-controlled data handling throughout the application,
+                  assessment, and disbursement process.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="landing-section landing-section-alt">
+    <div class="container-xl">
+      <div class="row justify-content-center text-center mb-5 reveal-on-scroll">
+        <div class="col-lg-7">
+          <div class="landing-section-eyebrow">Contact</div>
+          <h2 class="landing-section-title mt-2 mb-2">We're Here to Help</h2>
+          <p class="text-secondary">Have questions about financing schemes or your application? Reach out.</p>
+        </div>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 reveal-on-scroll" style="transition-delay:.05s">
+          <div class="landing-feature-card border text-center">
+            <div class="landing-feature-icon mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg>
+            </div>
+            <h4>Email</h4>
+            <p class="text-secondary mb-0">support@smelevate.gov.pk</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll" style="transition-delay:.15s">
+          <div class="landing-feature-card border text-center">
+            <div class="landing-feature-icon mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg>
+            </div>
+            <h4>Helpline</h4>
+            <p class="text-secondary mb-0">021-111-000-111</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll" style="transition-delay:.25s">
+          <div class="landing-feature-card border text-center">
+            <div class="landing-feature-icon mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></svg>
+            </div>
+            <h4>Head Office</h4>
+            <p class="text-secondary mb-0">I.I. Chundrigar Road, Karachi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="landing-footer">
+    <div class="container-xl">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          @await Html.PartialAsync("_BrandMark", "lg")
+          <p class="mt-3 mb-0">Digital Portal for Financing to Business Enterprises, in partnership with the State Bank of Pakistan.</p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6>Explore</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mt-3">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6>Get Started</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mt-3">
+            <li><a asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Register">Apply Now</a></li>
+            <li><a asp-area="EndUser" asp-controller="EndUserAccount" asp-action="Login">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="text-secondary my-4" />
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; @DateTime.Now.Year SMElevate. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="~/dist/js/tabler.min.js" defer></script>
+</body>
+</html>

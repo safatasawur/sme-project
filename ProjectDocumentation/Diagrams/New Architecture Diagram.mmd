@@ -1,0 +1,116 @@
+%% SMElevate V2 - Technical / Application Architecture Diagram
+%% Regenerated from the actual implementation: SMElevate.Web/Program.cs (DI registrations,
+%% middleware pipeline, area routing), Areas/{Admin,Banks,EndUser}, Services/, Data/ApplicationDbContext.cs.
+%% Supersedes the earlier "Architecture Diagram.docx" narrative (which cited 15 services / 22 DbSets;
+%% the current codebase has 27 scoped services and 37 DbSets after the v2.2 lifecycle modules).
+flowchart TB
+
+    subgraph CLIENT["1. Client Layer"]
+        SME["SME Applicant (Browser)"]
+        BANK["Bank User (Browser)"]
+        ADMIN["Admin User (Browser)"]
+    end
+
+    subgraph PIPELINE["2. Middleware Pipeline — Program.cs, executed in order"]
+        MW1["UseStaticFiles — wwwroot assets, bypasses MVC"]
+        MW2["UseRouting"]
+        MW3["UseSession — 15 min idle timeout, OTP temp storage"]
+        MW4["UseAuthentication — Cookie scheme + External scheme for OAuth callback"]
+        MW5["UseAuthorization — Policies: AdminOnly / BankOnly / EndUserOnly / AdminOrBank"]
+        MW6["EndUserBusinessProfileCheckMiddleware — conditional branch on /EndUser/*"]
+        MW1 --> MW2 --> MW3 --> MW4 --> MW5 --> MW6
+    end
+
+    subgraph ROUTING["3. Area Routing — 4 MapControllerRoute definitions"]
+        R1["/Admin/{controller}/{action} → default AdminDashboard/Index"]
+        R2["/Banks/{controller}/{action} → default BankDashboard/Index"]
+        R3["/EndUser/{controller}/{action} → default EndUserDashboard/Index"]
+        R4["/{controller=Home}/{action=Index} → root Home / Auth controllers"]
+    end
+
+    subgraph ADMINAREA["Admin Area"]
+        AC["AdminAuth · AdminDashboard · AdminUsers · AdminBanks\nAdminSchemes · AdminFormBuilder · AdminLookups\nAdminRoles · AdminSettings · AdminReports\nAdminWorkflow · AdminLoanApplications"]
+    end
+
+    subgraph BANKSAREA["Banks Area"]
+        BC["BankAuth (OTP login) · BankDashboard · BankRequests\nBankProfile · BankAssessment · BankDecision\nBankConditionalOffer · BankAdditionalInfo\nBankPostApproval · BankDisbursement"]
+    end
+
+    subgraph ENDUSERAREA["EndUser Area"]
+        EC["EndUserAccount (login/register/OAuth) · EndUserDashboard\nEndUserLoanRequests · EndUserProfile\nEndUserNotifications · BusinessProfiles"]
+    end
+
+    subgraph ROOTAREA["Root Controllers"]
+        HC["HomeController (landing / login select)\nAuthController (shared logout)"]
+    end
+
+    subgraph SERVICES["4. Service Layer — 27 scoped services, constructor DI"]
+        SVC_CORE["Core: AuthService · UserService · RoleService · BankService\nLoanRequestService · NotificationService · EmailService\nEmailTemplateService · LookupService · SchemeService\nSchemeFormConfigService · AuditService · FileUploadService\nRequestNumberService · SettingsService · OtpService · SmsService"]
+        SVC_BIZ["BusinessProfileService"]
+        SVC_LIFECYCLE["Loan Lifecycle (v2.2): WorkflowService · BankAssessmentService\nAdditionalInfoRequestService · BankDecisionService\nConditionalOfferService · PostApprovalService\nDisbursementService · ApplicationMonitoringService · ReportService"]
+    end
+
+    subgraph DATA["5. Data Access Layer"]
+        EFCORE["ApplicationDbContext — EF Core 10, Code-First, 37 DbSets"]
+    end
+
+    SQLSERVER[("SQL Server\nSMElevate-v2 (SQLEXPRESS)")]
+
+    subgraph CROSSCUTTING["Cross-Cutting Concerns"]
+        SESSIONSTORE["In-Memory Session\n(OTP codes, pending email)"]
+        MEMCACHE["IMemoryCache"]
+        AUDITTRAIL["Audit Trail\n(AuditLogs via AuditService)"]
+        SMTP["Email Provider\n(EmailService + EmailTemplates + EmailLogs)"]
+    end
+
+    subgraph EXTERNAL["External Identity Providers"]
+        GOOGLE["Google OAuth"]
+        MS["Microsoft Account OAuth"]
+        APPLE["Apple Sign-In"]
+    end
+
+    SME -- HTTPS --> MW1
+    BANK -- HTTPS --> MW1
+    ADMIN -- HTTPS --> MW1
+
+    PIPELINE --> ROUTING
+    R1 --> ADMINAREA
+    R2 --> BANKSAREA
+    R3 --> ENDUSERAREA
+    R4 --> ROOTAREA
+
+    ADMINAREA --> SERVICES
+    BANKSAREA --> SERVICES
+    ENDUSERAREA --> SERVICES
+    ROOTAREA --> SERVICES
+
+    SERVICES --> EFCORE
+    EFCORE -- "SQL (TCP)" --> SQLSERVER
+
+    SERVICES -.-> SESSIONSTORE
+    SERVICES -.-> MEMCACHE
+    SERVICES -.-> AUDITTRAIL
+    SERVICES -.-> SMTP
+    AUDITTRAIL -.-> EFCORE
+
+    MW4 -. "External cookie handshake" .-> GOOGLE
+    MW4 -. "External cookie handshake" .-> MS
+    MW4 -. "External cookie handshake" .-> APPLE
+
+    classDef client fill:#e7f0ff,stroke:#4263eb,color:#1c2b4a
+    classDef external fill:#fff4e6,stroke:#f76707,color:#4a2c00
+    classDef pipeline fill:#f3f0ff,stroke:#7048e8,color:#2a1a5e
+    classDef area fill:#e6fcf5,stroke:#0ca678,color:#04372a
+    classDef service fill:#fff0f6,stroke:#d6336c,color:#4a0f28
+    classDef data fill:#e3fafc,stroke:#0c8599,color:#04363d
+    classDef db fill:#0b1f3a,stroke:#0b1f3a,color:#ffffff
+    classDef cross fill:#f8f9fa,stroke:#868e96,color:#212529
+
+    class SME,BANK,ADMIN client
+    class GOOGLE,MS,APPLE external
+    class MW1,MW2,MW3,MW4,MW5,MW6,R1,R2,R3,R4 pipeline
+    class AC,BC,EC,HC area
+    class SVC_CORE,SVC_BIZ,SVC_LIFECYCLE service
+    class EFCORE data
+    class SQLSERVER db
+    class SESSIONSTORE,MEMCACHE,AUDITTRAIL,SMTP cross

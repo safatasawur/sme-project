@@ -1,0 +1,17 @@
+@{
+    // Include once per page. Applies the persisted accent color / light-dark
+    // mode before first paint, then loads the global style layer and the
+    // floating color-palette picker (wwwroot/js/theme-picker.js).
+}
+<script>
+    (function () {
+        try {
+            var mode = localStorage.getItem("tabler-theme");
+            var primary = localStorage.getItem("tabler-theme-primary");
+            if (mode) document.documentElement.setAttribute("data-bs-theme", mode);
+            if (primary) document.documentElement.setAttribute("data-bs-theme-primary", primary);
+        } catch (e) { /* localStorage unavailable */ }
+    })();
+</script>
+<link href="~/css/site-theme.css" rel="stylesheet" asp-append-version="true" />
+<script src="~/js/theme-picker.js" asp-append-version="true" defer></script>

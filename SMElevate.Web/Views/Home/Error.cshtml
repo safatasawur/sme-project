@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{ Layout = null; ViewData["Title"] = "Error"; }
+<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><title>Error - SMElevate</title><link href="~/dist/css/tabler.css" rel="stylesheet"/><link href="~/dist/css/tabler-themes.css" rel="stylesheet"/>@await Html.PartialAsync("_ThemeSystem")
+<style>.brand-mark-tagline{color:rgba(255,255,255,.75) !important}</style>
+</head>
+<body style="background:var(--se-gradient-brand);min-height:100vh;color:#fff;">
+<div class="page page-center"><div class="container-tight py-4 text-center">
+<div class="mb-4" style="color:#fff">@await Html.PartialAsync("_BrandMark", "lg")</div>
+<div class="card card-md mx-auto" style="max-width:26rem"><div class="card-body py-5">
+<h1 class="display-1 text-primary mb-2">500</h1><p class="text-secondary">An error occurred. Please try again.</p><a href="/" class="btn btn-primary mt-2">Back to Home</a>
+</div></div>
+</div></div>
+<script src="~/dist/js/tabler.min.js" defer></script>
+</body></html>
