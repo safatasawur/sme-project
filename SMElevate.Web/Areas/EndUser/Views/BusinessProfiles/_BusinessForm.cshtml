@@ -225,7 +225,7 @@
 </div>
 
 @* ── Bank Detail ───────────────────────────────────────────────────────────── *@
-<div class="card mb-3">
+<div class="card mb-3" id="bankDetailCard">
   <div class="card-header"><h4 class="card-title mb-0">Bank Detail <span class="text-secondary fw-normal small">(Optional)</span></h4></div>
   <div class="card-body">
     <div class="row g-3">
@@ -269,6 +269,7 @@
       regLabel.classList.toggle('required', show);
     }
     if (!show && regInput) regInput.value = '';
+    updateFormProgress();
   }
 
   if (regSelect) {
@@ -294,6 +295,7 @@
     if (isPartnership && tbody && tbody.querySelectorAll('.shareholder-row').length === 0) {
       addShareholderRow();
     }
+    updateFormProgress();
   }
 
   if (statusSelect) {
@@ -321,6 +323,7 @@
     if (tbody && tbody.querySelectorAll('.shareholder-row').length === 1 && statusSelect && statusSelect.value === 'Partnership') {
       tr.querySelector('.sh-name').required = true;
     }
+    updateFormProgress();
   }
 
   if (addBtn) addBtn.addEventListener('click', addShareholderRow);
@@ -335,10 +338,15 @@
       // Re-apply required to first row after removal
       var firstNameInput = tbody.querySelector('.sh-name');
       if (firstNameInput && statusSelect && statusSelect.value === 'Partnership') firstNameInput.required = true;
+      updateFormProgress();
     });
   }
 
   // ── Live field validity styling (required-fields validation feedback) ───────
+  function isVisible(el) {
+    return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  }
+
   function markTouchedAndValidate(el) {
     if (!el || !el.matches || !el.matches('input, select, textarea')) return;
     el.dataset.touched = '1';
@@ -349,16 +357,19 @@
 
   document.addEventListener('blur', function (e) {
     markTouchedAndValidate(e.target);
+    updateFormProgress();
   }, true);
 
   document.addEventListener('input', function (e) {
     if (e.target && e.target.dataset && e.target.dataset.touched === '1') {
       markTouchedAndValidate(e.target);
     }
+    updateFormProgress();
   });
 
   document.addEventListener('change', function (e) {
     markTouchedAndValidate(e.target);
+    updateFormProgress();
   });
 
   // Auto-uppercase the IBAN as the user types (matches the required format)
@@ -370,5 +381,77 @@
       if (pos !== null) this.setSelectionRange(pos, pos);
     });
   }
+
+  // ── Section-by-section completion progress (status stepper) ─────────────────
+  function sectionRequiredFields(card) {
+    if (!card) return [];
+    return Array.prototype.filter.call(
+      card.querySelectorAll('input[required], select[required], textarea[required]'),
+      isVisible
+    );
+  }
+
+  function sectionComplete(cardId) {
+    var card = document.getElementById(cardId);
+    if (!card || !isVisible(card)) return null;
+    var fields = sectionRequiredFields(card);
+    if (fields.length === 0) {
+      // No required fields in this section (e.g. optional Bank Detail) —
+      // still incomplete if an optional value was entered but is invalid.
+      var optionalInvalid = Array.prototype.some.call(
+        card.querySelectorAll('input, select, textarea'),
+        function (el) { return el.value !== '' && !el.checkValidity(); }
+      );
+      return !optionalInvalid;
+    }
+    return fields.every(function (el) { return el.value !== '' && el.checkValidity(); });
+  }
+
+  function setStepState(stepId, state) {
+    var step = document.getElementById(stepId);
+    if (!step) return;
+    var circle = step.querySelector('.bp-step-circle');
+    step.classList.remove('is-complete', 'is-current');
+    if (state === 'complete') {
+      step.classList.add('is-complete');
+      if (circle) circle.innerHTML = '&#10003;';
+    } else {
+      if (circle) circle.textContent = step.dataset.number || '';
+      if (state === 'current') step.classList.add('is-current');
+    }
+  }
+
+  function updateFormProgress() {
+    var shareholdersVisible = !!(shareholdersCard && isVisible(shareholdersCard));
+    var shareholdersStepEl = document.getElementById('bpStep-shareholders');
+    var lineAfterShareholders = document.getElementById('bpLine-2');
+    if (shareholdersStepEl) shareholdersStepEl.style.display = shareholdersVisible ? '' : 'none';
+    if (lineAfterShareholders) lineAfterShareholders.style.display = shareholdersVisible ? '' : 'none';
+
+    var steps = [{ card: 'businessInfoCard', step: 'bpStep-business', line: 'bpLine-1' }];
+    if (shareholdersVisible) {
+      steps.push({ card: 'shareholdersCard', step: 'bpStep-shareholders', line: 'bpLine-2' });
+    }
+    steps.push({ card: 'bankDetailCard', step: 'bpStep-bank', line: null });
+
+    steps.forEach(function (s, idx) {
+      var el = document.getElementById(s.step);
+      if (el) el.dataset.number = String(idx + 1);
+    });
+
+    var stillCurrent = true;
+    steps.forEach(function (s) {
+      var complete = sectionComplete(s.card);
+      var state = complete ? 'complete' : (stillCurrent ? 'current' : 'pending');
+      if (!complete) stillCurrent = false;
+      setStepState(s.step, state);
+      if (s.line) {
+        var lineEl = document.getElementById(s.line);
+        if (lineEl) lineEl.classList.toggle('is-complete', complete);
+      }
+    });
+  }
+
+  updateFormProgress();
 })();
 </script>
