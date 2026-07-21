@@ -37,13 +37,19 @@ jobs:
           unzip dependency-check.zip
 
       - name: Run Dependency Check
-        run: |
-          ./dependency-check/bin/dependency-check.sh \
-            --project "SMElevate" \
-            --scan . \
-            --format HTML \
-            --out reports \
-            --failOnCVSS 7
+        uses: nick-invision/retry@v3
+        with:
+         timeout_minutes: 45
+         max_attempts: 3
+         command: |
+               ./dependency-check/bin/dependency-check.sh \
+                    --project "SMElevate" \
+                    --scan . \
+                    --exclude "**/bin/**" \
+                    --exclude "**/obj/**" \
+                    --format HTML \
+                    --out reports \
+                    --failOnCVSS 7
 
       - name: Upload Report
         uses: actions/upload-artifact@v4
